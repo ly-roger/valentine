@@ -1,0 +1,326 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sedra Ali Valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ffb6c1, #ffc0cb);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .falling-cat {
+            position: fixed;
+            font-size: 3rem;
+            animation: fall linear infinite;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .floating-flower {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(255, 20, 147, 0.6);
+            text-align: center;
+            max-width: 600px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff1493;
+            text-shadow: 0 0 20px #ff69b4;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #ff69b4;
+            margin-bottom: 30px;
+            animation: wiggle 0.5s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            color: #d4145a;
+            line-height: 1.8;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .button-container {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.5);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .yes-btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 50px rgba(255, 20, 147, 0.9);
+        }
+
+        .no-btn {
+            background: #cccccc;
+            color: #333;
+        }
+
+        .no-btn:hover {
+            transform: translateX(100px);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .cat-container {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .flower-border {
+            font-size: 2rem;
+            margin: 15px 0;
+            letter-spacing: 10px;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .heart {
+            font-size: 2rem;
+            display: inline-block;
+            margin: 0 10px;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+        }
+
+        .made-by {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            animation: fadeInOut 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="flower-border">🌸 💐 🌹 💐 🌸</div>
+        
+        <h1>💗 SEDRA ALI 💗</h1>
+        
+        <div class="cat-container">😻</div>
+        
+        <div class="subtitle">Meine liebste Person!</div>
+        
+        <div class="flower-border">🌺 🌼 🌻 🌼 🌺</div>
+        
+        <div class="message">
+            <span class="heart">❤️</span>
+            Willst du mein Valentin sein?
+            <span class="heart">❤️</span>
+        </div>
+        
+        <div class="message">
+            🐱 Mit unendlich vielen Katzen und Blumen für dich! 🌹
+        </div>
+        
+        <div class="flower-border">🌸 💐 🌹 💐 🌸</div>
+        
+        <div class="button-container">
+            <button class="yes-btn" onclick="sayYes()">✨ JA! ✨</button>
+            <button class="no-btn" onclick="sayNo()">Nein</button>
+        </div>
+        
+        <div class="cat-container" style="margin-top: 30px;">😹 😸 😺</div>
+    </div>
+
+    <div class="made-by">
+        Made by Roger 💖
+    </div>
+
+    <script>
+        function sayYes() {
+            document.body.style.animation = "none";
+            document.body.style.background = "linear-gradient(45deg, #ff1493, #ffd700, #ff69b4, #ffb6c1)";
+            
+            // Konfetti und Katzen
+            for (let i = 0; i < 100; i++) {
+                createConfetti();
+            }
+            
+            // Alert
+            setTimeout(() => {
+                alert('🎉 YAAAAS! 🎉\n\nDu bist mein Valentin! 💗\n\n😻 Unendlich Katzen und Blumen für dich! 🌹');
+            }, 500);
+        }
+
+        function sayNo() {
+            const btn = event.target;
+            btn.style.position = "fixed";
+            btn.style.left = Math.random() * 80 + "vw";
+            btn.style.top = Math.random() * 80 + "vh";
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.innerHTML = ['🐱', '❤️', '🌹', '💐', '✨'][Math.floor(Math.random() * 5)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = '2rem';
+            confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+            confetti.style.opacity = '1';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 5000);
+        }
+
+        // Fallende Katzen erstellen
+        function createFallingCats() {
+            const cats = ['😺', '😸', '😻', '😽', '😼', '🐱', '😹'];
+            for (let i = 0; i < 8; i++) {
+                const cat = document.createElement('div');
+                cat.className = 'falling-cat';
+                cat.innerHTML = cats[Math.floor(Math.random() * cats.length)];
+                cat.style.left = Math.random() * 100 + 'vw';
+                cat.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                cat.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(cat);
+            }
+        }
+
+        // Schwebende Blumen erstellen
+        function createFloatingFlowers() {
+            const flowers = ['🌹', '🌸', '🌺', '🌼', '🌻', '💐', '🌷'];
+            for (let i = 0; i < 12; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'floating-flower';
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.top = Math.random() * 100 + 'vh';
+                flower.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                flower.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(flower);
+            }
+        }
+
+        // Initialisierung
+        createFallingCats();
+        createFloatingFlowers();
+    </script>
+
+</body>
+</html>
+```
